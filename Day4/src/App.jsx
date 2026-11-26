@@ -2,21 +2,24 @@ import { useEffect, useState } from "react";
 
 function App() {
   const [quotes, setQuotes] = useState([]);
+ 
 
   useEffect(() => {
     fetch("https://dummyjson.com/quotes")
       .then((response) => response.json())
       .then((data) => {
         setQuotes(data.quotes.slice(0, 10));
+        
       });
   }, []);
-
+  
   return (
+
+    
     <div
       style={{
         backgroundColor: "lightblue",
         minHeight: "100vh",
-        padding: "30px",
         textAlign:"left",
       }}
     >
@@ -32,5 +35,6 @@ function App() {
     </div>
   );
 }
+
 
 export default App;
