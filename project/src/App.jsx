@@ -1,10 +1,15 @@
 import { useState } from "react";
 import "./App.css";
+import Counter from "./Counter";
 
+  function Item({props}){
+    return   <span>{props}</span>
+  }
 function App() {
   const [task, setTask] = useState("");
   const [tasks, setTasks] = useState([]);
   const [editIndex, setEditIndex] = useState(null);
+
 
   function addTask() {
     if (task === "") return;
@@ -38,7 +43,7 @@ function App() {
     <div className="container">
       <div className="todo-box">
         <h1>To-Do List</h1>
-
+<Counter/>
         <div className="input-section">
           <input
             type="text"
@@ -55,7 +60,7 @@ function App() {
         <ul>
           {tasks.map((item, index) => (
             <li key={index}>
-              <span>{item}</span>
+            <Item props={item}/>
 
               <div className="buttons">
                 <button
